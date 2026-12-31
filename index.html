@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mẫu bài học PRIMM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.6 Arial,sans-serif;color:#152744;background:#f5f8fd}
+main{max-width:760px;margin:auto;padding:40px 20px 60px}h1{font-size:36px;line-height:1.2;margin:0 0 10px}h2{font-size:23px;margin:38px 0 10px;color:#0b7a70}
+a.nut,button{display:inline-block;font:bold 18px Arial,sans-serif;padding:12px 20px;margin:6px 8px 6px 0;border-radius:8px;border:2px solid #0b7a70;background:#0b7a70;color:#fff;text-decoration:none;cursor:pointer}
+a.phu,button{background:#fff;color:#0b7a70}a:focus-visible,button:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+li{margin:8px 0}pre{background:#fff;border:1px solid #cfd9e8;border-radius:8px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Consolas,monospace;max-height:380px;overflow:auto}
+footer{margin-top:40px;font-size:16px;color:#4a5b76}footer a{color:#0b7a70}
+</style></head><body><main>
+<h1>Mẫu bài học PRIMM</h1>
+<p>Một trang tự học Python theo năm bước: đoán, chạy, tìm hiểu, thay đổi, tự viết. Thầy cô thay nội dung để thành bài của mình.</p>
+<a class="nut" href="mau-bai-hoc-primm.html">Làm thử bài mẫu</a><a class="nut phu" href="mau-bai-hoc-primm.html" download>Tải bài mẫu</a>
+<h2>Tự làm một bài</h2>
+<ol><li>Tải bài mẫu về máy.</li><li>Điền phần trong ngoặc vuông của Prompt 1, rồi gửi cho công cụ AI thầy cô đang dùng.</li><li>Mở bài mẫu bằng Notepad. Thay cả đoạn <code>const BAI = { ... };</code> bằng đoạn AI trả về, rồi lưu.</li><li>Mở lại bằng trình duyệt, bấm <b>Giáo viên kiểm tra</b>. Mục nào chưa đạt thì dùng Prompt 2.</li><li>Tự làm hết bài như một học sinh trước khi giao cho lớp.</li></ol>
+<h2>Prompt soạn bài</h2>
+<button id="chep">Chép prompt</button><a class="nut phu" href="prompt-soan-bai-primm.txt" download>Tải prompt</a>
+<pre id="p" tabindex="0">Đang tải prompt</pre>
+<footer>Trạm 1, chuyên đề Tin học Cụm 8, 19/01/2027. Khung bài học: <a href="https://primmportal.com">PRIMM</a>.</footer>
+</main><script>
+const p=document.getElementById("p"),b=document.getElementById("chep");
+fetch("prompt-soan-bai-primm.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>p.textContent=t.replace(/^\uFEFF/,"")).catch(()=>p.textContent="Chưa tải được. Thầy cô bấm Tải prompt.");
+b.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);b.textContent="Đã chép"}catch{getSelection().selectAllChildren(p);b.textContent="Đã chọn, bấm Ctrl+C"}setTimeout(()=>b.textContent="Chép prompt",2500)};
+</script></body></html>

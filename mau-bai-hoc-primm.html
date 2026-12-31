@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mẫu bài học PRIMM</title>
+<!--
+  MẪU BÀI HỌC PRIMM, một file duy nhất.
+  1. Mở file bằng Chrome hoặc Edge (cần mạng để tải Python).
+  2. Thầy cô CHỈ SỬA phần "NỘI DUNG BÀI HỌC" ngay bên dưới.
+  3. Lưu, mở lại, bấm "Giáo viên kiểm tra" ở cuối trang để chạy thử mọi đáp án.
+  Trạm 1, Chuyên đề Tin học Cụm 8, Trường THCS và THPT Đinh Thiện Lý, 19.01.2027.
+-->
+<script>
+/* ==================== NỘI DUNG BÀI HỌC: SỬA TỪ ĐÂY ==================== */
+const BAI = {
+  ma: "vong-lap-for",                       // mã riêng cho mỗi bài, viết liền không dấu
+  ten: "Vòng lặp for",
+  gioiThieu: "Đọc hiểu code trước, tự viết code sau.",
+  chang: [
+    {
+      ten: "for i in range(n)",
+      // Đoạn code dùng chung cho Đoán, Chạy, Tìm hiểu và Thay đổi
+      code: `for i in range(3):
+    print("Quai", i * 10)
+print("Xong")`,
+      nhap: "",                              // dữ liệu cho input(), mỗi dòng một lần nhập
+      doan: {
+        hoi: "Đoạn code này in ra gì?",
+        luaChon: [                           // web tự so với kết quả chạy thật, không cần ghi đáp án
+          "Quai 10\nQuai 20\nQuai 30\nXong",
+          "Quai 0\nQuai 10\nQuai 20\nXong",
+          "Quai 0\nXong\nQuai 10\nXong\nQuai 20\nXong"
+        ],
+        viSao: "range(3) cho i lần lượt là 0, 1, 2. Dòng cuối không thụt lề nên chỉ in một lần."
+      },
+      timHieu: {
+        hoi: "Ở lần lặp thứ hai, i bằng mấy?",
+        luaChon: ["0", "1", "2", "10"],
+        dung: "1",
+        viSao: "Lần thứ nhất i = 0, lần thứ hai i = 1, nên dòng thứ hai in ra 10."
+      },
+      thayDoi: {
+        yeuCau: "Sửa đoạn code vừa chạy để terminal hiện đúng mẫu.",
+        ketQua: "Quai 10\nQuai 20\nQuai 30\nQuai 40\nXong",
+        goiY: "Dãy số cần bắt đầu từ 1. Muốn có 40 thì i phải tới số nào?",
+        dapAn: `for i in range(1, 5):
+    print("Quai", i * 10)
+print("Xong")`                               // xoá dapAn trước khi giao cho học sinh
+      },
+      tuViet: {
+        yeuCau: "Viết chương trình in 5 dòng như mẫu, chỉ dùng một lệnh print.",
+        khung: "# Viết chương trình ở đây\n",
+        ca: [{ nhap: "", ketQua: "Dot 1\nDot 2\nDot 3\nDot 4\nDot 5" }],
+        goiY: "Đặt lệnh print trong thân vòng for và in cả biến i.",
+        dapAn: `for i in range(1, 6):
+    print("Dot", i)`
+      }
+    },
+    {
+      ten: "range có bước nhảy",
+      code: `for i in range(10, 0, -3):
+    print(i)`,
+      nhap: "",
+      doan: {
+        hoi: "Đoạn code này in ra gì?",
+        luaChon: ["10\n7\n4\n1", "10\n7\n4\n1\n0", "10\n7\n4\n1\n-2"],
+        viSao: "Mỗi lần i giảm 3. Số kế tiếp sau 1 là -2, đã qua mốc dừng 0."
+      },
+      timHieu: {
+        hoi: "Số nào là mốc dừng của vòng lặp?",
+        luaChon: ["10", "0", "-3", "1"],
+        dung: "0",
+        viSao: "range(bắt đầu, dừng, bước): mốc dừng là số thứ hai và không được in ra."
+      },
+      thayDoi: {
+        yeuCau: "Sửa dòng for để terminal hiện đúng mẫu.",
+        ketQua: "20\n15\n10\n5",
+        goiY: "Tìm số bắt đầu trước, rồi xem mỗi lần giảm bao nhiêu.",
+        dapAn: `for i in range(20, 0, -5):
+    print(i)`
+      },
+      tuViet: {
+        yeuCau: "Nhập số giây n, đếm ngược từ n về 1 rồi in Bat dau!",
+        khung: `n = int(input("So giay: "))
+`,
+        ca: [
+          { nhap: "3", ketQua: "So giay: 3\n3\n2\n1\nBat dau!" },
+          { nhap: "1", ketQua: "So giay: 1\n1\nBat dau!" }
+        ],
+        goiY: "Dùng range(n, 0, -1). Dòng Bat dau! nằm ngoài vòng lặp.",
+        dapAn: `n = int(input("So giay: "))
+for i in range(n, 0, -1):
+    print(i)
+print("Bat dau!")`
+      }
+    }
+  ]
+};
+/* ==================== HẾT PHẦN NỘI DUNG, KHÔNG CẦN SỬA BÊN DƯỚI ==================== */
+</script>
+<style>
+:root{--teal:#007c78;--teal-dam:#005f5c;--ink:#14213d;--mo:#50607c;--nen:#f6f9fe;--vien:#cfd9e8;--nhat:#e4ecf6;--dem:#0e1626;--vang:#fff4cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--ink);font:18px/1.55 "Segoe UI",Arial,sans-serif}
+header{background:var(--teal);color:#fff;padding:26px 20px 22px}
+.trong{max-width:860px;margin:0 auto}
+h1{margin:0;font-size:34px;line-height:1.2}
+header p{margin:6px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+nav button{border:1px solid var(--vien);background:#fff}
+nav button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:0 20px 60px}
+ol.buoc{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 22px;padding:0;font-weight:600;color:var(--mo)}
+ol.buoc li.nay{color:var(--teal);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+ol.buoc li.xong{color:var(--ink)}
+section{background:#fff;border:1px solid var(--vien);border-radius:10px;padding:20px 22px;margin:0 0 18px}
+section.khoa{background:transparent;border-style:dashed;color:var(--mo);padding:14px 22px}
+section h2{margin:0 0 6px;font-size:23px}
+section.khoa h2{font-size:19px;margin:0}
+section.khoa p{margin:0}
+pre,textarea,.term{font:16px/1.55 Consolas,"Courier New",monospace}
+pre{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code,.term{background:var(--dem);color:#f3f6fb;padding:14px 16px;border-radius:8px}
+.nhan{font-size:15px;font-weight:600;color:var(--mo);margin:12px 0 0}
+textarea{width:100%;min-height:150px;background:var(--dem);color:#f3f6fb;border:2px solid var(--dem);border-radius:8px;padding:14px 16px;resize:vertical;tab-size:4}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f0a800;outline-offset:2px}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;padding:12px 18px;border-radius:8px;border:1px solid var(--teal);background:#fff;color:var(--ink);cursor:pointer;min-height:46px}
+button.chinh{background:var(--teal);color:#fff}
+button.chinh:hover:enabled{background:var(--teal-dam)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.nut{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0;border:0;padding:0}
+.chon label{display:flex;gap:10px;border:1px solid var(--vien);border-radius:8px;padding:10px 12px;cursor:pointer}
+.chon label:has(input:checked){border-color:var(--teal);background:var(--nhat)}
+.chon input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal);flex:none}
+.chon pre{margin:0}
+.so{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.so .doan{background:var(--vang);padding:14px 16px;border-radius:8px;margin:6px 0}
+.so .term{margin:6px 0}
+.bao{margin:14px 0 0;padding:12px 16px;border-radius:8px;background:var(--nhat)}
+.bao.dat{background:#dff3ea}
+.bao.chua{background:#fdeeda}
+footer{color:var(--mo);font-size:16px}
+#kt table{width:100%;border-collapse:collapse;font-size:16px}
+#kt td,#kt th{text-align:left;border-bottom:1px solid var(--vien);padding:8px 6px;vertical-align:top}
+@media(max-width:560px){.so{grid-template-columns:1fr}h1{font-size:28px}main{padding:0 14px 50px}section{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="trong"><h1 id="ten"></h1><p id="gt"></p></div></header>
+<main><div class="trong">
+  <nav id="chang" aria-label="Các chặng"></nav>
+  <ol class="buoc" id="buoc" aria-label="Các bước của chặng"></ol>
+  <div id="bai"></div>
+  <footer><p id="py" role="status">Đang tải Python...</p>
+  <div class="nut"><button type="button" id="gv">Giáo viên kiểm tra</button><button type="button" id="lai">Làm lại từ đầu</button></div>
+  <div id="kt" aria-live="polite"></div></footer>
+</div></main>
+<script>
+"use strict";
+const TEN = ["Đoán", "Chạy", "Tìm hiểu", "Thay đổi", "Tự viết"];
+const $ = (s, r = document) => r.querySelector(s);
+const E = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) k in e && k !== "list" ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...c.filter(x => x != null)); return e; };
+const chuan = s => String(s ?? "").replace(/\r/g, "").split("\n").map(x => x.trimEnd()).join("\n").trim();
+const khoaLuu = "primm:" + BAI.ma;
+let S = doc(), dang = 0;
+function moi() { return { xong: BAI.chang.map(() => 0), doan: BAI.chang.map(() => null), code: {} }; }
+function doc() { try { const x = JSON.parse(localStorage.getItem(khoaLuu)); return x && x.xong.length === BAI.chang.length ? x : moi(); } catch { return moi(); } }
+function luu() { try { localStorage.setItem(khoaLuu, JSON.stringify(S)); } catch {} }
+
+/* ---------- Python chạy trong worker, quá 5 giây thì dừng ---------- */
+const PY = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+const THO = `
+import sys, io, builtins, traceback
+def _chay(code, nhap):
+    ra = io.StringIO(); dong = nhap.split("\\n") if nhap else []
+    def _in(p=""):
+        ra.write(str(p))
+        if not dong: raise EOFError("Thieu du lieu nhap")
+        v = dong.pop(0); ra.write(v + "\\n"); return v
+    cu, ci = sys.stdout, builtins.input
+    sys.stdout, builtins.input = ra, _in
+    loi = ""
+    try: exec(compile(code, "main.py", "exec"), {"__name__": "__main__"})
+    except BaseException as e:
+        tb = [x for x in traceback.extract_tb(e.__traceback__) if x.filename == "main.py"]
+        d = tb[-1].lineno if tb else getattr(e, "lineno", None)
+        loi = (f"Dòng {d}: " if d else "") + type(e).__name__ + ": " + str(getattr(e, "msg", None) or e)
+    finally: sys.stdout, builtins.input = cu, ci
+    return [ra.getvalue(), loi]
+`;
+let tho = null, san = null;
+function taoTho() {
+  const ma = `importScripts(${JSON.stringify(PY + "pyodide.js")});let f;const s=(async()=>{const p=await loadPyodide({indexURL:${JSON.stringify(PY)}});p.runPython(${JSON.stringify(THO)});f=p.globals.get("_chay");postMessage({san:1})})().catch(e=>postMessage({hong:String(e)}));onmessage=async m=>{await s;const r=f(m.data.code,m.data.nhap);const a=r.toJs();r.destroy();postMessage({ra:a[0],loi:a[1]})}`;
+  tho = new Worker(URL.createObjectURL(new Blob([ma], { type: "text/javascript" })));
+  san = new Promise((ok, no) => { tho.onmessage = m => m.data.san ? ok() : no(new Error(m.data.hong)); tho.onerror = () => no(new Error("mạng")); });
+  san.then(() => $("#py").textContent = "Python đã sẵn sàng.", () => $("#py").textContent = "Chưa tải được Python. Kiểm tra mạng rồi tải lại trang.");
+}
+let hang = Promise.resolve();
+function chay(code, nhap = "") { const p = hang.then(() => chay1(code, nhap)); hang = p.catch(() => {}); return p; }
+async function chay1(code, nhap) {
+  try { await san; } catch { return { ra: "", loi: "Chưa tải được Python. Kiểm tra mạng rồi tải lại trang." }; }
+  return new Promise(ok => {
+    const h = setTimeout(() => { tho.terminate(); taoTho(); ok({ ra: "", loi: "Chương trình chạy quá 5 giây. Kiểm tra lại điều kiện dừng của vòng lặp." }); }, 5000);
+    tho.onmessage = m => { clearTimeout(h); ok(m.data); };
+    tho.postMessage({ code, nhap });
+  });
+}
+
+/* ---------- giao diện ---------- */
+const pre = (t, c) => E("pre", { className: c || "", textContent: t });
+const nut = (t, f, c = "") => E("button", { type: "button", textContent: t, className: c, onclick: f });
+function bao(o, loai, t) { $(".bao", o)?.remove(); o.append(E("p", { className: "bao " + loai, role: "status", textContent: t })); }
+function qua(b) { if (S.xong[dang] < b) { S.xong[dang] = b; luu(); } ve(b); }
+function luaChon(ten, ds, mono, da) {
+  const o = E("fieldset", { className: "chon" }); o.setAttribute("aria-label", ten);
+  ds.forEach((x, i) => { const r = E("input", { type: "radio", name: ten, value: x }); r.checked = da === x; r.disabled = da != null; o.append(E("label", {}, r, mono ? pre(x) : E("span", { textContent: x }))); });
+  return o;
+}
+const daChon = o => $("input:checked", o)?.value;
+
+function theDoan(c, b) {
+  const o = E("section", {}, E("h2", { textContent: "Đoán rồi chạy" }), E("p", { textContent: c.doan.hoi }), pre(c.code, "code"));
+  const da = S.doan[dang], ch = luaChon("doan", c.doan.luaChon, true, da);
+  const chot = nut("Chốt dự đoán", () => { const v = daChon(ch); if (v == null) return bao(o, "", "Chọn một kết quả trước."); S.doan[dang] = v; S.xong[dang] = Math.max(1, S.xong[dang]); luu(); ve(1); }, "chinh");
+  const chayB = nut(b >= 2 ? "Chạy lại" : "Chạy", async () => { chayB.disabled = true; chayB.textContent = "Đang chạy..."; const r = await chay(c.code, c.nhap); ketQua[dang] = r; if (r.loi && !r.ra) { chayB.disabled = false; chayB.textContent = "Chạy"; return bao(o, "chua", r.loi); } qua(2); }, "chinh");
+  chot.hidden = da != null; chayB.disabled = da == null;
+  o.append(ch, E("div", { className: "nut" }, chot, chayB));
+  const r = ketQua[dang];
+  if (b >= 2 && r) {
+    o.append(E("div", { className: "so" }, E("div", {}, E("p", { className: "nhan", textContent: "Bạn đoán" }), pre(da, "doan")), E("div", {}, E("p", { className: "nhan", textContent: "Chạy thật" }), pre(r.ra + r.loi, "term"))));
+    const d = chuan(da) === chuan(r.ra); bao(o, d ? "dat" : "", (d ? "Đúng như bạn đoán. " : "Kết quả khác điều bạn đoán. ") + c.doan.viSao);
+  } else if (b >= 2) bao(o, "dat", c.doan.viSao);
+  return o;
+}
+function theTim(c, b) {
+  const t = c.timHieu, o = E("section", {}, E("h2", { textContent: "Tìm hiểu" }), E("p", { textContent: t.hoi })), ch = luaChon("tim", t.luaChon, false, b >= 3 ? t.dung : null);
+  o.append(ch);
+  if (b >= 3) bao(o, "dat", t.viSao);
+  else o.append(E("div", { className: "nut" }, nut("Kiểm tra", () => { const v = daChon(ch); if (v == null) return bao(o, "", "Chọn một đáp án trước."); v === t.dung ? qua(3) : bao(o, "chua", "Chưa đúng. Xem lại đoạn code và kết quả vừa chạy."); }, "chinh")));
+  return o;
+}
+function theCode(tieu, t, khung, ca, buoc, b) {
+  const id = dang + "-" + buoc, o = E("section", {}, E("h2", { textContent: tieu }), E("p", { textContent: t.yeuCau }));
+  ca.forEach((x, i) => o.append(E("p", { className: "nhan", textContent: (ca.length > 1 ? `Ca ${i + 1}: ` : "") + (x.nhap ? `nhập ${x.nhap.replace(/\n/g, ", ")}, terminal cần đạt` : "Terminal cần đạt") }), pre(x.ketQua, "term")));
+  const ta = E("textarea", { value: S.code[id] ?? khung, spellcheck: false }); ta.setAttribute("aria-label", "Khung viết code"); ta.setAttribute("autocapitalize", "off");
+  ta.oninput = () => { S.code[id] = ta.value; luu(); };
+  ta.onkeydown = e => { if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); ta.oninput(); } };
+  const man = pre(manHinh[id] ?? "Bấm Chạy để xem kết quả.", "term");
+  const chayB = nut("Chạy", async () => { chayB.disabled = true; const r = await chay(ta.value, ca[0].nhap); man.textContent = (r.ra + (r.ra && r.loi && !r.ra.endsWith("\n") ? "\n" : "") + r.loi) || "(không in gì)"; chayB.disabled = false; });
+  const nop = nut("Nộp kiểm tra", async () => {
+    nop.disabled = true;
+    for (const [i, x] of ca.entries()) {
+      const r = await chay(ta.value, x.nhap);
+      if (r.loi || chuan(r.ra) !== chuan(x.ketQua)) { man.textContent = r.ra + r.loi; nop.disabled = false; return bao(o, "chua", (ca.length > 1 ? `Ca ${i + 1} chưa đúng. ` : "Chưa đúng. ") + (r.loi || "So từng dòng với terminal cần đạt.")); }
+      manHinh[id] = man.textContent = r.ra;
+    }
+    nop.disabled = false; qua(buoc); bao($("#bai").children[buoc - 2], "dat", "Đạt. Terminal đúng mẫu.");
+  }, "chinh");
+  const goi = t.goiY ? nut("Gợi ý", () => bao(o, "", t.goiY)) : null;
+  o.append(E("p", { className: "nhan", textContent: "main.py" }), ta, E("p", { className: "nhan", textContent: "Terminal" }), man, E("div", { className: "nut" }, chayB, nop, goi));
+  if (b >= buoc) bao(o, "dat", "Đạt. Terminal đúng mẫu.");
+  return o;
+}
+const ketQua = {}, manHinh = {};
+const khoa = (t, m) => E("section", { className: "khoa" }, E("h2", { textContent: t }), E("p", { textContent: m }));
+function ve(cuon) {
+  const c = BAI.chang[dang], b = S.xong[dang];
+  document.title = $("#ten").textContent = BAI.ten; $("#gt").textContent = BAI.gioiThieu;
+  $("#chang").replaceChildren(...BAI.chang.map((x, i) => { const n = nut(`Chặng ${i + 1}: ${x.ten}${S.xong[i] >= 5 ? " (xong)" : ""}`, () => { dang = i; ve(); }); n.setAttribute("aria-current", i === dang); return n; }));
+  $("#buoc").replaceChildren(...TEN.map((t, i) => E("li", { className: i < b ? "xong" : i === b ? "nay" : "", textContent: `${i + 1}. ${t}${i < b ? " ✓" : ""}` })));
+  $("#bai").replaceChildren(theDoan(c, b),
+    b >= 2 ? theTim(c, b) : khoa("Tìm hiểu", "Mở sau khi bạn đoán và chạy."),
+    b >= 3 ? theCode("Thay đổi", c.thayDoi, c.code + "\n", [{ nhap: c.nhap, ketQua: c.thayDoi.ketQua }], 4, b) : khoa("Thay đổi", "Mở sau phần Tìm hiểu."),
+    b >= 4 ? theCode("Tự viết", c.tuViet, c.tuViet.khung, c.tuViet.ca, 5, b) : khoa("Tự viết", "Mở sau phần Thay đổi."));
+  if (cuon >= 2 && cuon < 5) $("#bai").children[cuon - 1].scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}
+
+/* ---------- giáo viên kiểm tra: chạy thật mọi đáp án ---------- */
+async function kiemTra() {
+  const o = $("#kt"), dong = []; o.textContent = "Đang chạy từng đáp án...";
+  const ghi = (i, viec, ok, t) => dong.push([`Chặng ${i + 1}`, viec, ok, t]);
+  const dat = async (code, ca) => { for (const x of ca) { const r = await chay(code, x.nhap); if (r.loi || chuan(r.ra) !== chuan(x.ketQua)) return false; } return true; };
+  for (const [i, c] of BAI.chang.entries()) {
+    const r = await chay(c.code, c.nhap), n = c.doan.luaChon.filter(x => chuan(x) === chuan(r.ra)).length;
+    ghi(i, "Đoán, chạy", !r.loi && n === 1, r.loi || (n === 1 ? "Đúng một lựa chọn khớp kết quả chạy thật" : `Có ${n} lựa chọn khớp kết quả chạy thật, cần đúng 1`));
+    const m = c.timHieu.luaChon.filter(x => x === c.timHieu.dung).length;
+    ghi(i, "Tìm hiểu", m === 1, m === 1 ? "Đáp án có trong lựa chọn. Thầy cô tự đọc lại lời giải thích" : "Đáp án phải trùng đúng một lựa chọn");
+    for (const [ten, t, khung, ca] of [["Thay đổi", c.thayDoi, c.code, [{ nhap: c.nhap, ketQua: c.thayDoi.ketQua }]], ["Tự viết", c.tuViet, c.tuViet.khung, c.tuViet.ca]]) {
+      const truoc = await dat(khung, ca), sau = t.dapAn ? await dat(t.dapAn, ca) : null;
+      ghi(i, ten, !truoc && sau !== false, truoc ? "Code ban đầu đã đạt sẵn, học sinh không cần làm gì" : sau === null ? "Không có đáp án mẫu để chạy thử" : sau ? "Đáp án mẫu đạt, code ban đầu chưa đạt" : "Đáp án mẫu KHÔNG đạt");
+    }
+  }
+  const hong = dong.filter(x => !x[2]).length;
+  o.replaceChildren(E("p", { className: "bao " + (hong ? "chua" : "dat"), id: "tong", textContent: hong ? `Có ${hong} chỗ cần sửa.` : `Cả ${dong.length} mục đều đạt.` }),
+    E("table", {}, E("tbody", {}, ...dong.map(x => E("tr", {}, E("td", { textContent: x[0] }), E("td", { textContent: x[1] }), E("td", { textContent: x[2] ? "Đạt" : "Cần sửa" }), E("td", { textContent: x[3] }))))));
+}
+$("#gv").onclick = async e => { e.target.disabled = true; await kiemTra(); e.target.disabled = false; };
+$("#lai").onclick = () => { S = moi(); luu(); for (const k in ketQua) delete ketQua[k]; for (const k in manHinh) delete manHinh[k]; dang = 0; ve(); scrollTo(0, 0); };
+taoTho(); ve();
+</script>
+</body>
+</html>

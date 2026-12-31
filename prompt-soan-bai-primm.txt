@@ -1,0 +1,49 @@
+﻿PROMPT 1: SOẠN NỘI DUNG BÀI HỌC
+(Thay phần trong ngoặc vuông)
+
+Tôi dạy Tin học lớp [10]. Hãy soạn một bài Python theo khung PRIMM.
+
+Nội dung: [vòng lặp for với range(n)]
+Học sinh đã biết: [print, biến, input]
+Chưa học, không được dùng: [while, list, hàm]
+Học sinh hay sai ở chỗ: [nghĩ i bắt đầu từ 1]
+Số chặng: [1]
+
+Yêu cầu:
+- Mỗi chặng dùng MỘT đoạn code 2 đến 5 dòng cho cả ba bước Đoán, Tìm hiểu, Thay đổi.
+- Đoán: 3 lựa chọn là toàn bộ kết quả in ra. Đúng một lựa chọn đúng. Một lựa chọn sai phải khớp chỗ hay sai ở trên.
+- Tìm hiểu: một câu hỏi về cách đoạn code chạy, không hỏi thuộc lòng.
+- Thay đổi: sửa 1 hoặc 2 chỗ trong đoạn code để ra kết quả mới.
+- Tự viết: một chương trình mới cùng kiến thức, có 1 đến 3 ca kiểm thử. Nếu có input thì kết quả gồm cả câu dẫn và giá trị nhập.
+- Chuỗi trong code viết không dấu. Lời cho học sinh viết ngắn, có dấu.
+- Không dùng thư viện ngoài, random, thời gian.
+
+Chỉ trả về đoạn JavaScript đúng cấu trúc sau, không giải thích thêm:
+
+const BAI = {
+  ma: "ma-bai", ten: "Tên bài", gioiThieu: "Một câu",
+  chang: [{
+    ten: "Tên chặng", code: `...`, nhap: "",
+    doan: { hoi: "...", luaChon: ["dòng 1\ndòng 2", "...", "..."], viSao: "..." },
+    timHieu: { hoi: "...", luaChon: ["...", "...", "..."], dung: "trùng nguyên văn một lựa chọn", viSao: "..." },
+    thayDoi: { yeuCau: "...", ketQua: "...", goiY: "...", dapAn: `...` },
+    tuViet: { yeuCau: "...", khung: "# Viết ở đây\n", ca: [{ nhap: "", ketQua: "..." }], goiY: "...", dapAn: `...` }
+  }]
+};
+
+
+PROMPT 2: SỬA CHỖ CHƯA ĐẠT
+
+Tôi đã chạy thử bài học bạn soạn. Các mục cần sửa:
+[dán bảng kết quả của nút Giáo viên kiểm tra]
+
+Chỉ sửa đúng các mục này, giữ nguyên phần còn lại.
+Trả về lại toàn bộ đoạn const BAI = { ... };
+
+
+PROMPT 3: NHỜ AI ĐÓNG VAI HỌC SINH
+
+Bạn là học sinh lớp [10] đã biết [print, biến, input] và hay nghĩ [i bắt đầu từ 1].
+Làm bài dưới đây. Ở mỗi bước, ghi bạn nghĩ gì, chỗ nào khó hiểu, chỗ nào đoán bừa.
+Không sửa bài giúp tôi.
+[dán đoạn const BAI]
